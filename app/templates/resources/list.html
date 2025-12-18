@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Resources{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <h1 class="h3 mb-0">Resources</h1>
+    <a href="{{ url_for('resources.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Resource</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resource in resources %}
+                    <tr>
+                        <td class="ps-4 fw-bold">{{ resource.name }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if resource.type == 'Room' %}bg-primary
+                                {% elif resource.type == 'Instructor' %}bg-success
+                                {% else %}bg-warning text-dark{% endif %}">
+                                {{ resource.type }}
+                            </span>
+                        </td>
+                        <td>
+                            <!-- Simple active check based on if it has any future allocations? -->
+                            <span class="text-success small"><i class="bi bi-check-circle-fill"></i> Active</span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="{{ url_for('resources.edit', id=resource.id) }}"
+                                class="btn btn-sm btn-outline-secondary me-1">Edit</a>
+                            <form action="{{ url_for('resources.delete', id=resource.id) }}" method="post"
+                                class="d-inline" onsubmit="return confirm('Delete this resource?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No resources found. Add some!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

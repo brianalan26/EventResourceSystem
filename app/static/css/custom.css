@@ -1,0 +1,79 @@
+/* Custom styles to augment Bootstrap 5 */
+:root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #6c757d;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    background-color: #ffffff !important;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: var(--primary-color) !important;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-weight: 600;
+    padding: 1.25rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 6px;
+}
+
+.btn-primary:hover {
+    background-color: #3b5a84;
+    border-color: #3b5a84;
+}
+
+/* Timeline View */
+.timeline-event {
+    margin-bottom: 15px;
+    padding: 15px;
+    border-left: 4px solid var(--primary-color);
+    background: white;
+    border-radius: 4px;
+}
+
+.badge-room { background-color: #e3f2fd; color: #0d47a1; }
+.badge-instructor { background-color: #e8f5e9; color: #1b5e20; }
+.badge-equipment { background-color: #fff3e0; color: #e65100; }
+
+.page-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 1rem;
+}
+
+.flash-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    min-width: 300px;
+}

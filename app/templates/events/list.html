@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Events{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <h1 class="h3 mb-0">Events</h1>
+    <div>
+        <a href="{{ url_for('events.timeline') }}" class="btn btn-outline-secondary me-2"><i class="bi bi-kanban"></i>
+            Timeline</a>
+        <a href="{{ url_for('events.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Event</a>
+    </div>
+</div>
+
+{% if events %}
+<div class="row">
+    {% for event in events %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title fw-bold text-primary">{{ event.title }}</h5>
+                    <div class="dropdown">
+                        <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('events.edit', id=event.id) }}">Edit</a></li>
+                            <li><a class="dropdown-item"
+                                    href="{{ url_for('allocations.manage', event_id=event.id) }}">Manage Resources</a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <form action="{{ url_for('events.delete', id=event.id) }}" method="post"
+                                    onsubmit="return confirm('Are you sure? This cannot be undone.');">
+                                    <button type="submit" class="dropdown-item text-danger">Delete</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="card-text text-muted small mb-3">
+                    <i class="bi bi-calendar3 me-1"></i> {{ event.start_time.strftime('%b %d, %Y') }}<br>
+                    <i class="bi bi-clock me-1"></i> {{ event.start_time.strftime('%I:%M %p') }} - {{
+                    event.end_time.strftime('%I:%M %p') }}
+                </p>
+
+                {% if event.description %}
+                <p class="card-text small text-secondary mb-3">{{ event.description[:100] }}{% if
+                    event.description|length > 100 %}...{% endif %}</p>
+                {% endif %}
+
+                <h6 class="small fw-bold text-uppercase text-muted">Allocated Resources:</h6>
+                <div class="d-flex flex-wrap gap-1">
+                    {% for alloc in event.allocations %}
+                    <span
+                        class="badge 
+                            {% if alloc.resource.type == 'Room' %}badge-room{% elif alloc.resource.type == 'Instructor' %}badge-instructor{% else %}badge-equipment{% endif %}">
+                        {{ alloc.resource.name }}
+                    </span>
+                    {% else %}
+                    <span class="text-muted small fst-italic">No resources assigned.</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top-0 pt-0">
+                <a href="{{ url_for('allocations.manage', event_id=event.id) }}"
+                    class="btn btn-sm btn-outline-primary w-100">
+                    <i class="bi bi-gear-fill me-1"></i> Allocate Resources
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <div class="mb-3"><i class="bi bi-calendar-event display-1 text-muted opacity-25"></i></div>
+    <h3>No Events Yet</h3>
+    <p class="text-muted">Get started by creating your first event.</p>
+    <a href="{{ url_for('events.create') }}" class="btn btn-primary mt-2">Create Event</a>
+</div>
+{% endif %}
+{% endblock %}

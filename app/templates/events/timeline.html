@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Timeline{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header">
+    <h1 class="h3 mb-0">Event Timeline</h1>
+    <a href="{{ url_for('events.list_events') }}" class="btn btn-outline-secondary">Back to List</a>
+</div>
+
+<div class="timeline-container">
+    {% for event in events %}
+    <div class="timeline-event shadow-sm">
+        <div class="d-flex justify-content-between">
+            <h5 class="fw-bold mb-1">{{ event.title }}</h5>
+            <span class="badge bg-primary rounded-pill">{{ event.start_time.strftime('%b %d') }}</span>
+        </div>
+        <div class="text-muted small mb-2">
+            {{ event.start_time.strftime('%I:%M %p') }} - {{ event.end_time.strftime('%I:%M %p') }}
+        </div>
+        <div class="d-flex gap-2">
+            {% for alloc in event.allocations %}
+            <span class="badge border 
+                    {% if alloc.resource.type == 'Room' %}text-primary border-primary bg-light
+                    {% elif alloc.resource.type == 'Instructor' %}text-success border-success bg-light
+                    {% else %}text-warning border-warning bg-light{% endif %}">
+                {{ alloc.resource.name }}
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No events to display on the timeline.</p>
+    {% endfor %}
+</div>
+{% endblock %}

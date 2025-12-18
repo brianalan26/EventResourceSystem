@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold text-dark">Dashboard Overview</h2>
+        <p class="text-muted">Welcome back. Here's what's happening today.</p>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-start border-4 border-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase text-muted mb-2">Total Events</h6>
+                        <h2 class="mb-0">{{ total_events }}</h2>
+                    </div>
+                    <div class="h1 text-primary"><i class="bi bi-calendar-check"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-start border-4 border-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase text-muted mb-2">Resources Available</h6>
+                        <h2 class="mb-0">{{ total_resources }}</h2>
+                    </div>
+                    <div class="h1 text-success"><i class="bi bi-box-seam"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-start border-4 border-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase text-muted mb-2">Active Allocations</h6>
+                        <h2 class="mb-0">{{ total_allocations }}</h2>
+                    </div>
+                    <div class="h1 text-info"><i class="bi bi-layers"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent/Upcoming -->
+<div class="row">
+    <div class="col-md-8">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history me-2"></i>Upcoming Events</span>
+                <a href="{{ url_for('events.list_events') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if upcoming_events %}
+                <div class="list-group list-group-flush">
+                    {% for event in upcoming_events %}
+                    <div class="list-group-item d-flex justify-content-between align-items-start border-0 px-0">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">{{ event.title }}</div>
+                            <small class="text-muted">
+                                {{ event.start_time.strftime('%b %d, %I:%M %p') }}
+                            </small>
+                        </div>
+                        <span class="badge bg-light text-dark rounded-pill">{{ event.allocations|length }}
+                            Resources</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-calendar-x display-4 mb-3 d-block"></i>
+                    No upcoming events found.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 bg-primary text-white">
+            <div class="card-body d-flex flex-column justify-content-center align-items-center text-center p-4">
+                <i class="bi bi-plus-circle display-1 mb-3 opacity-50"></i>
+                <h4 class="mb-3">Quick Actions</h4>
+                <div class="d-grid gap-2 w-100">
+                    <a href="{{ url_for('events.create') }}" class="btn btn-light text-primary fw-bold">Create Event</a>
+                    <a href="{{ url_for('resources.create') }}" class="btn btn-outline-light">Add Resource</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
